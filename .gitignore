@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+.idea/
+.vscode/
+*.user
+.env
+local.settings.json
+__pycache__/
+.venv/
+publish/
+*.zip
