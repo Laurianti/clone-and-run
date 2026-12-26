@@ -1,0 +1,6 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponentBatchDeployment.schema.json
+type: pipeline
+name: retrain
+component: ./retrain.yml
+settings:
+  default_compute: azureml:cpu-cluster

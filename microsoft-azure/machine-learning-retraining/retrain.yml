@@ -1,0 +1,22 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineComponent.schema.json
+name: iris_retrain
+display_name: Retrain and compare
+version: "1"
+type: pipeline
+inputs:
+  train_data:
+    type: uri_file
+  test_data:
+    type: uri_file
+jobs:
+  train:
+    type: command
+    component: ./train/train.yml
+    inputs:
+      train_data: ${{parent.inputs.train_data}}
+  compare:
+    type: command
+    component: ./compare/compare.yml
+    inputs:
+      model: ${{parent.jobs.train.outputs.model}}
+      test_data: ${{parent.inputs.test_data}}

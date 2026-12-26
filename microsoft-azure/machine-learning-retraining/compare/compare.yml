@@ -1,0 +1,17 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: iris_compare
+display_name: Compare and register
+version: "1"
+type: command
+inputs:
+  model:
+    type: mlflow_model
+  test_data:
+    type: uri_file
+  model_name:
+    type: string
+    default: iris-model
+code: .
+environment: azureml://registries/azureml/environments/acpt-pytorch-2.8-cuda12.6/versions/22
+command: >-
+  python compare.py --model ${{inputs.model}} --test_data ${{inputs.test_data}} --model_name ${{inputs.model_name}}

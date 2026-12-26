@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: iris_train
+display_name: Train the network
+version: "1"
+type: command
+inputs:
+  train_data:
+    type: uri_file
+outputs:
+  model:
+    type: mlflow_model
+code: .
+environment: azureml://registries/azureml/environments/acpt-pytorch-2.8-cuda12.6/versions/22
+command: >-
+  python train.py --train_data ${{inputs.train_data}} --model ${{outputs.model}}
