@@ -1,0 +1,58 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # every Monday: new package versions can break an example
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build clone-and-run.slnx --configuration Release -warnaserror
+      - run: dotnet run start.cs # lists the examples: every README must have its time and cost
+
+  # the examples that need nothing else: the native libraries are different on each system
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        example: [transformer-torchsharp, azure-devops-search-local]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet run start.cs ${{ matrix.example }} < /dev/null
+        env:
+          CI: false # with true, the search example does not download its models
+
+  bicep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build every Bicep file
+        run: |
+          az bicep install
+          failed=0
+          while read -r file; do
+            echo "$file"
+            output=$(az bicep build --file "$file" --stdout 2>&1 >/dev/null | grep -E "Warning|Error" || true)
+            if [ -n "$output" ]; then echo "$output"; failed=1; fi
+          done < <(git ls-files "*.bicep")
+          exit $failed

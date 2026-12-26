@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories: ["**/*"]
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.*" # its major version is the one of .NET
+        update-types: ["version-update:semver-major"]
+    groups:
+      packages:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
