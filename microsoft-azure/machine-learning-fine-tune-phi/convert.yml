@@ -1,0 +1,20 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: phi-4-mini
+compute: azureml:cpu-cluster
+environment: azureml://registries/azureml/environments/acft-hf-nlp-gpu/versions/135
+code: convert
+command: >-
+  pip install --quiet --no-warn-conflicts onnxruntime-genai==0.20.0 onnx-ir==1.2.0 &&
+  python convert.py --adapter ${{inputs.adapter}} --output ${{outputs.model}}
+environment_variables: # a shorter log, without progress bars
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  TQDM_DISABLE: "1"
+inputs:
+  adapter:
+    type: uri_folder
+    path: azureml:phi-adapter@latest
+outputs:
+  model: # registered in the workspace when the job ends
+    type: custom_model
+    name: phi-4-mini-classifier

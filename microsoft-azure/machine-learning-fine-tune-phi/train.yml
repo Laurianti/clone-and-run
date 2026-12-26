@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: phi-4-mini
+compute: azureml:gpu-cluster
+environment: azureml://registries/azureml/environments/acft-hf-nlp-gpu/versions/135
+code: train
+command: python train.py --data ${{inputs.data}} --output ${{outputs.adapter}}
+environment_variables: # a shorter log, without progress bars
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+  TQDM_DISABLE: "1"
+  MLFLOW_SUPPRESS_PRINTING_URL_TO_STDOUT: "true"
+inputs:
+  data:
+    type: uri_folder
+    path: data
+outputs:
+  adapter: # kept in the workspace with this name when the job ends
+    type: uri_folder
+    name: phi-adapter
