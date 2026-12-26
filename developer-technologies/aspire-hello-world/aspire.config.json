@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "dotnet/HelloAspire.AppHost/HelloAspire.AppHost.csproj"
+  }
+}

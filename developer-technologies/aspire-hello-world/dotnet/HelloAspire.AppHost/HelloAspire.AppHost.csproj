@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- If the Aspire command line is missing, the build downloads it (190 MB): up to 15 minutes instead of 2 -->
+    <_AspireCliBundleSetupTimeout>900000</_AspireCliBundleSetupTimeout>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.2" />
+    <!-- Aspire 17.0.2 asks for 18.1.0, which has a known vulnerability (CVE-2026-142212) -->
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+
+</Project>
