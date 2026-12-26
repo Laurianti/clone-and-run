@@ -1,0 +1,13 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: main
+model:
+  type: mlflow_model
+  path: iris-model
+instance_type: Standard_E2s_v3
+instance_count: 1
+data_collector: # saves the flowers of every request in the storage of the workspace
+  collections:
+    model_inputs:
+      enabled: 'True'
+      data:
+        name: iris-requests
