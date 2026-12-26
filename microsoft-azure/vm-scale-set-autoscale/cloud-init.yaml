@@ -1,0 +1,36 @@
+#cloud-config
+write_files:
+  - path: /opt/load/server.py
+    content: |
+      import hashlib, os, socket
+      from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+      class Handler(BaseHTTPRequestHandler):
+          def do_GET(self):
+              # some CPU work for every request
+              hashlib.pbkdf2_hmac("sha256", b"load", os.urandom(16), 200_000)
+              body = socket.gethostname().encode()
+              self.send_response(200)
+              self.send_header("Content-Length", str(len(body)))
+              self.end_headers()
+              self.wfile.write(body)
+
+          def log_message(self, *args):
+              pass
+
+      ThreadingHTTPServer(("", 80), Handler).serve_forever()
+  - path: /etc/systemd/system/load.service
+    content: |
+      [Unit]
+      Description=CPU-bound test server
+      After=network-online.target
+
+      [Service]
+      ExecStart=/usr/bin/python3 /opt/load/server.py
+      Restart=always
+
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now load.service
