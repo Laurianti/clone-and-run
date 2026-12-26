@@ -1,0 +1,19 @@
+<policies>
+    <inbound>
+        <base />
+        <rate-limit calls="10" renewal-period="60" />
+        <validate-content unspecified-content-type-action="prevent" max-size="4096" size-exceeded-action="prevent">
+            <content type="application/json" validate-as="json" action="prevent" schema-id="iris-request" />
+        </validate-content>
+        <authentication-managed-identity resource="https://ml.azure.com" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

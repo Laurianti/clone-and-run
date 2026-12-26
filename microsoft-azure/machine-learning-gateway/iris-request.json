@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "required": ["input_data"],
+  "properties": {
+    "input_data": {
+      "type": "object",
+      "required": ["columns", "index", "data"],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": { "enum": ["sepal_length", "sepal_width", "petal_length", "petal_width"] },
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "data": {
+          "type": "array",
+          "items": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 }
+        }
+      }
+    }
+  }
+}
