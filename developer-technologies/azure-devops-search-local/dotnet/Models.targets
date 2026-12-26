@@ -1,0 +1,22 @@
+<Project>
+  <!--
+    The two ONNX models and their tokenizers, downloaded from Hugging Face the first time you build
+    and kept next to the program, in the folder "models".
+    Embeddings: intfloat/multilingual-e5-small (MIT), quantized export by Xenova.
+    Reranking: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (Apache 2.0), quantized export.
+  -->
+  <ItemGroup>
+    <ModelFile Include="embedding/model.onnx" Url="https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/onnx/model_quantized.onnx" />
+    <ModelFile Include="embedding/sentencepiece.bpe.model" Url="https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/sentencepiece.bpe.model" />
+    <ModelFile Include="reranker/model.onnx" Url="https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/onnx/model_quint8_avx2.onnx" />
+    <ModelFile Include="reranker/sentencepiece.bpe.model" Url="https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/main/sentencepiece.bpe.model" />
+  </ItemGroup>
+
+  <!-- continuous integration only compiles: it does not need the models -->
+  <Target Name="DownloadModels" AfterTargets="Build" Condition="'$(CI)' != 'true'">
+    <DownloadFile Condition="!Exists('$(OutDir)models/%(ModelFile.Identity)')"
+                  SourceUrl="%(ModelFile.Url)"
+                  DestinationFolder="$(OutDir)models/%(ModelFile.RelativeDir)"
+                  DestinationFileName="%(ModelFile.Filename)%(ModelFile.Extension)" />
+  </Target>
+</Project>

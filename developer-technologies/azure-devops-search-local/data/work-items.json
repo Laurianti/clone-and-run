@@ -1,0 +1,77 @@
+{
+  "count": 7,
+  "value": [
+    {
+      "id": 101,
+      "fields": {
+        "System.WorkItemType": "Epic",
+        "System.Title": "Returns without a phone call",
+        "System.State": "Active",
+        "System.Tags": "returns",
+        "System.Description": "<p>Today a customer who wants to send a plant back has to call us. We want a page where they choose the order, the plant and the reason, and print the label themselves.</p>"
+      }
+    },
+    {
+      "id": 102,
+      "fields": {
+        "System.WorkItemType": "User Story",
+        "System.Title": "Cancel an order before it ships",
+        "System.State": "Closed",
+        "System.Tags": "orders",
+        "System.Description": "<p>As a customer I want to cancel an order while it is still in the warehouse, so that I do not receive plants I no longer want.</p>",
+        "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>A draft or a confirmed order becomes Cancelled.</li><li>A shipped or delivered order stays as it is: the answer is 409 and points to the return.</li></ul>"
+      }
+    },
+    {
+      "id": 103,
+      "fields": {
+        "System.WorkItemType": "User Story",
+        "System.Title": "Tell the customer when a parcel is late",
+        "System.State": "Active",
+        "System.Tags": "shipping; customers",
+        "System.Description": "<p>As a customer I want a message when my parcel is late, so that I know when to be at home.</p>",
+        "Microsoft.VSTS.Common.AcceptanceCriteria": "<ul><li>The message leaves on the first day of delay.</li><li>It has the new date and the tracking number.</li></ul>"
+      }
+    },
+    {
+      "id": 104,
+      "fields": {
+        "System.WorkItemType": "Bug",
+        "System.Title": "Parcels to Switzerland leave without the customs form",
+        "System.State": "Active",
+        "System.Tags": "shipping",
+        "Microsoft.VSTS.TCM.ReproSteps": "<ol><li>Create an order with the country CH.</li><li>Confirm it and print the label.</li></ol><p>There is no customs form, and the parcel comes back after a week.</p>"
+      }
+    },
+    {
+      "id": 105,
+      "fields": {
+        "System.WorkItemType": "Bug",
+        "System.Title": "An order of 45 kg gets one label",
+        "System.State": "Closed",
+        "System.Tags": "shipping",
+        "Microsoft.VSTS.TCM.ReproSteps": "<ol><li>Create an order of 45 kg.</li><li>Print the label.</li></ol><p>The carriers refuse boxes over 30 kg: the order must travel in two boxes, with two labels.</p>"
+      }
+    },
+    {
+      "id": 106,
+      "fields": {
+        "System.WorkItemType": "Bug",
+        "System.Title": "Two clicks on Pay create two orders",
+        "System.State": "Active",
+        "System.Tags": "payments",
+        "Microsoft.VSTS.TCM.ReproSteps": "<ol><li>Fill the basket.</li><li>Click Pay twice.</li></ol><p>The customer pays once, but the warehouse receives two orders.</p>"
+      }
+    },
+    {
+      "id": 107,
+      "fields": {
+        "System.WorkItemType": "Task",
+        "System.Title": "Check who calls the carrier webhook",
+        "System.State": "New",
+        "System.Tags": "shipping; security",
+        "System.Description": "<p>Today anyone who knows the address can mark a parcel as delivered. The carrier signs its calls with a shared key: answer 401 when the signature is missing or wrong.</p>"
+      }
+    }
+  ]
+}
