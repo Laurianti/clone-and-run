@@ -1,0 +1,15 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+experiment_name: iris-classification
+code: training
+command: pip install scikit-learn && python train.py --epochs ${{inputs.epochs}} --hidden ${{inputs.hidden}} --lr ${{inputs.lr}}
+inputs:
+  epochs: 200
+  hidden: 8
+  lr: 0.01
+environment: azureml://registries/azureml/environments/acpt-pytorch-2.8-cuda12.6/versions/22
+environment_variables:
+  MLFLOW_SUPPRESS_PRINTING_URL_TO_STDOUT: "true" # the line has an emoji, and the Azure CLI can stop on it on Windows
+resources: # no compute: Azure turns a machine on for the job and off at the end
+  instance_type: Standard_D2s_v3
+  instance_count: 1
