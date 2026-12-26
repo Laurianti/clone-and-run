@@ -1,0 +1,4 @@
+- **Draft**: an order that nobody has paid yet.
+- **Cold stop**: a parcel that waits in the warehouse because the nights on the way are too cold.
+- **Pick list**: the plants to take from the greenhouse for the departures of the day.
+- **Bare root**: a plant that travels without its pot.
