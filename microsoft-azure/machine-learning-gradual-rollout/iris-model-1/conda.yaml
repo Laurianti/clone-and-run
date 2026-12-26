@@ -1,0 +1,12 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.13.12
+- pip<=25.3
+- pip:
+  - mlflow==3.19.0
+  - scikit-learn==1.10.0
+  - skops==0.16.0
+  - pandas==2.3.3
+  - azureml-ai-monitoring
+name: mlflow-env
