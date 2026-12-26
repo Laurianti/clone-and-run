@@ -1,0 +1,28 @@
+$schema: https://azuremlschemas.azureedge.net/latest/pipelineJob.schema.json
+type: pipeline
+name: iris-hidden-8
+experiment_name: iris-pipeline
+settings:
+  default_compute: azureml:cpu-cluster
+inputs:
+  hidden: 8
+  epochs: 200
+  lr: 0.01
+jobs:
+  prepare:
+    type: command
+    component: azureml:iris_prepare:1
+  train:
+    type: command
+    component: azureml:iris_train:1
+    inputs:
+      train_data: ${{parent.jobs.prepare.outputs.train_data}}
+      hidden: ${{parent.inputs.hidden}}
+      epochs: ${{parent.inputs.epochs}}
+      lr: ${{parent.inputs.lr}}
+  evaluate:
+    type: command
+    component: azureml:iris_evaluate:1
+    inputs:
+      model: ${{parent.jobs.train.outputs.model}}
+      test_data: ${{parent.jobs.prepare.outputs.test_data}}

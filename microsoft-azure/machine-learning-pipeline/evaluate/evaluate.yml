@@ -1,0 +1,25 @@
+$schema: https://azuremlschemas.azureedge.net/latest/commandComponent.schema.json
+name: iris_evaluate
+display_name: Evaluate and register
+description: Measures the accuracy on the test data and registers the model if it is high enough
+version: "1"
+type: command
+inputs:
+  model:
+    type: mlflow_model
+  test_data:
+    type: uri_folder
+  min_accuracy:
+    type: number
+    default: 0.9
+  model_name:
+    type: string
+    default: iris-model
+code: .
+environment: azureml://registries/azureml/environments/acpt-pytorch-2.8-cuda12.6/versions/22
+command: >-
+  python evaluate.py
+  --model ${{inputs.model}}
+  --test_data ${{inputs.test_data}}
+  --min_accuracy ${{inputs.min_accuracy}}
+  --model_name ${{inputs.model_name}}
