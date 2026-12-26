@@ -1,0 +1,38 @@
+@using System.Diagnostics
+@using Microsoft.AspNetCore.Components.Web
+@inject HttpClient Http
+
+<h1>Date transformer</h1>
+<p>A small transformer rewrites a date written in free form as yyyy-MM-dd. It runs in this browser, without a server.</p>
+
+<input @bind="text" @bind:event="oninput" @onkeydown="Enter" size="32" />
+<button @onclick="Rewrite" disabled="@(model is null)">Rewrite</button>
+
+<p>@result</p>
+
+@code {
+    TinyTransformer? model;
+    string text = "Monday, 1 June 2026";
+    string result = "Loading the model...";
+
+    // model.bin is model.dat with an extension that web servers send as binary data
+    protected override async Task OnInitializedAsync()
+    {
+        model = new TinyTransformer(await Http.GetByteArrayAsync("model.bin"));
+        result = "";
+    }
+
+    void Enter(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && model is not null) Rewrite();
+    }
+
+    void Rewrite()
+    {
+        var clock = Stopwatch.StartNew();
+        string? answer = model!.Rewrite(text.Trim());
+        result = answer is null
+            ? "Unreadable: over 28 characters or outside the vocabulary"
+            : $"{answer}{(TinyTransformer.Exists(answer) ? "" : ", not an existing date")} ({clock.ElapsedMilliseconds} ms)";
+    }
+}
