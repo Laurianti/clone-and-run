@@ -1,0 +1,7 @@
+$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineDeployment.schema.json
+name: main
+model: azureml:fashion-classifier@latest
+instance_type: Standard_D2a_v4 # its 50 GB disk is big enough for the image that runs the model
+instance_count: 1
+request_settings:
+  request_timeout_ms: 90000
