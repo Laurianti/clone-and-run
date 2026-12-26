@@ -1,0 +1,61 @@
+<Solution>
+  <Folder Name="/data-platform/">
+    <Project Path="data-platform/azure-sql-passwordless/dotnet/AzureSqlPasswordless.csproj" />
+    <Project Path="data-platform/azure-sql-point-in-time-restore/dotnet/AzureSqlPointInTimeRestore.csproj" />
+    <Project Path="data-platform/cosmos-db-keyless-functions/dotnet/CosmosDbKeylessFunctions.csproj" />
+    <Project Path="data-platform/data-factory-csv-to-sql/dotnet/DataFactoryCsvToSql.csproj" />
+  </Folder>
+  <Folder Name="/developer-technologies/">
+    <Project Path="developer-technologies/aspire-hello-world/dotnet/HelloAspire.ApiService/HelloAspire.ApiService.csproj" />
+    <Project Path="developer-technologies/aspire-hello-world/dotnet/HelloAspire.AppHost/HelloAspire.AppHost.csproj" />
+    <Project Path="developer-technologies/aspire-hello-world/dotnet/HelloAspire.ServiceDefaults/HelloAspire.ServiceDefaults.csproj" />
+    <Project Path="developer-technologies/aspire-hello-world/dotnet/HelloAspire.Web/HelloAspire.Web.csproj" />
+    <Project Path="developer-technologies/azure-devops-search-ai-search/dotnet/AzureDevOpsSearchAiSearch.csproj" />
+    <Project Path="developer-technologies/azure-devops-search-azure/dotnet/AzureDevOpsSearchAzure.csproj" />
+    <Project Path="developer-technologies/azure-devops-search-local/dotnet/AzureDevOpsSearchLocal.csproj" />
+    <Project Path="developer-technologies/transformer-blazor/dotnet/TransformerBlazor.csproj" />
+    <Project Path="developer-technologies/transformer-torchsharp/dotnet/TransformerTorchSharp.csproj" />
+  </Folder>
+  <Folder Name="/internet-of-things/">
+    <Project Path="internet-of-things/iot-hub-telemetry/dotnet/Device/Device.csproj" />
+    <Project Path="internet-of-things/iot-hub-telemetry/dotnet/Reader/Reader.csproj" />
+  </Folder>
+  <Folder Name="/microsoft-azure/">
+    <Project Path="microsoft-azure/application-gateway-waf/dotnet/OrdersApi/OrdersApi.csproj" />
+    <Project Path="microsoft-azure/application-gateway-waf/dotnet/WafProbe/WafProbe.csproj" />
+    <Project Path="microsoft-azure/event-hubs-partitions/dotnet/EventHubsPartitions.csproj" />
+    <Project Path="microsoft-azure/front-door-failover/dotnet/RegionsApi/RegionsApi.csproj" />
+    <Project Path="microsoft-azure/front-door-failover/dotnet/WatchRegion/WatchRegion.csproj" />
+    <Project Path="microsoft-azure/functions-http/dotnet/FunctionsHttp.csproj" />
+    <Project Path="microsoft-azure/machine-learning-alerts/dotnet/MachineLearningAlerts.csproj" />
+    <Project Path="microsoft-azure/machine-learning-automl-images/dotnet/ClassifyImages/ClassifyImages.csproj" />
+    <Project Path="microsoft-azure/machine-learning-automl-images/dotnet/TrainImageClassifier/TrainImageClassifier.csproj" />
+    <Project Path="microsoft-azure/machine-learning-drift/dotnet/ReadDrift/ReadDrift.csproj" />
+    <Project Path="microsoft-azure/machine-learning-drift/dotnet/SendFlowers/SendFlowers.csproj" />
+    <Project Path="microsoft-azure/machine-learning-fine-tune-phi/dotnet/MachineLearningFineTunePhi.csproj" />
+    <Project Path="microsoft-azure/machine-learning-first-network/dotnet/MachineLearningFirstNetwork.csproj" />
+    <Project Path="microsoft-azure/machine-learning-gateway/dotnet/MachineLearningGateway.csproj" />
+    <Project Path="microsoft-azure/machine-learning-gradual-rollout/dotnet/MachineLearningGradualRollout.csproj" />
+    <Project Path="microsoft-azure/machine-learning-hyperparameters/dotnet/MachineLearningHyperparameters.csproj" />
+    <Project Path="microsoft-azure/machine-learning-pipeline/dotnet/MachineLearningPipeline.csproj" />
+    <Project Path="microsoft-azure/machine-learning-release/dotnet/MachineLearningRelease.csproj" />
+    <Project Path="microsoft-azure/machine-learning-retraining/dotnet/MachineLearningRetraining.csproj" />
+    <Project Path="microsoft-azure/machine-learning-tracing/dotnet/MachineLearningTracing.csproj" />
+    <Project Path="microsoft-azure/storage-customer-managed-key/dotnet/StorageCustomerManagedKey.csproj" />
+    <Project Path="microsoft-azure/storage-immutability/dotnet/StorageImmutability.csproj" />
+    <Project Path="microsoft-azure/storage-private-endpoint/dotnet/DirectRead/DirectRead.csproj" />
+    <Project Path="microsoft-azure/storage-private-endpoint/dotnet/NotesApi/NotesApi.csproj" />
+    <Project Path="microsoft-azure/vm-scale-set-autoscale/dotnet/VmScaleSetAutoscale.csproj" />
+  </Folder>
+  <Folder Name="/microsoft-foundry/">
+    <Project Path="microsoft-foundry/agent-with-tools/dotnet/AgentWithTools.csproj" />
+    <Project Path="microsoft-foundry/deploy-a-model/dotnet/DeployAModel.csproj" />
+    <Project Path="microsoft-foundry/fine-tune-a-model/dotnet/Classify/Classify.csproj" />
+    <Project Path="microsoft-foundry/fine-tune-a-model/dotnet/Train/Train.csproj" />
+    <Project Path="microsoft-foundry/redact-before-the-model/dotnet/RedactBeforeTheModel.csproj" />
+    <Project Path="microsoft-foundry/vector-search/dotnet/VectorSearch.csproj" />
+  </Folder>
+  <Folder Name="/security/">
+    <Project Path="security/key-vault-managed-identity/dotnet/KeyVaultManagedIdentity.csproj" />
+  </Folder>
+</Solution>
