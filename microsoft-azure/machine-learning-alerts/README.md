@@ -3,7 +3,7 @@
 Deploys a small model on Azure Machine Learning with an alert rule on its errors. A console application plays two clients, and one of them forgets a measure of the flower. After a few minutes the alert fires, and the program finds the cause in the logs of the model.
 
 - **Time:** 45 minutes, mostly waiting
-- **Cost:** about 20 cents
+- **Cost:** about 25 cents
 - **Guide:** [Alerts and incidents of a model on Azure Machine Learning](https://www.extranetsrl.it/en/blog/azure-ml-avvisi/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses up to 8 cores of your Azure Machine Learning quota for a `Standard_E2s_v3` machine, and 4 more while Azure builds the image of the model. Sign in with `az login`.

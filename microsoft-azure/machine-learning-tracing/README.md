@@ -3,7 +3,7 @@
 An ASP.NET Core API calls a small model on Azure Machine Learning and sends traces and metrics to Application Insights with OpenTelemetry. Two clients call the API, one of them with broken requests. Then the program reads from Application Insights how long the calls took, how many failed and what the model predicted.
 
 - **Time:** 50 minutes, mostly waiting
-- **Cost:** about 20 cents
+- **Cost:** about 30 cents
 - **Guide:** [Observability of a model on Azure Machine Learning with OpenTelemetry and .NET](https://www.extranetsrl.it/en/blog/azure-ml-osservabilita/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses up to 8 cores of your Azure Machine Learning quota for a `Standard_E2s_v3` machine, and 4 more while Azure builds the image of the model. Sign in with `az login`.

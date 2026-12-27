@@ -3,7 +3,7 @@
 Deploys a small model that recognizes iris flowers, saves the flowers that reach it and compares them with those of its training. Half of them have longer petals, and a monitor of Azure Machine Learning notices.
 
 - **Time:** 1 hour and 30 minutes, mostly waiting
-- **Cost:** about $3
+- **Cost:** about $3.20
 - **Guide:** [Data drift of a model on Azure Machine Learning](https://www.extranetsrl.it/en/blog/azure-ml-drift/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses 20 cores of your Azure Machine Learning quota, for five `Standard_E4s_v3` machines. Sign in with `az login`.

@@ -3,7 +3,7 @@
 Runs the same C# API in West Europe and in North Europe, behind Azure Front Door. A program stops the main region, shows how long the other one takes to answer, then starts the main region again.
 
 - **Time:** 1 hour, mostly waiting
-- **Cost:** about 15 cents
+- **Cost:** about 10 cents
 - **Guide:** [Failover between two regions with Front Door and Container Apps, tested from .NET](https://www.extranetsrl.it/en/blog/azure-front-door-failover-dotnet/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. Sign in with `az login`.

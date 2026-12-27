@@ -3,7 +3,7 @@
 Creates a scale set of Linux virtual machines behind a load balancer. A program sends requests until the set grows from 1 to 3 instances, then slows down and waits until it goes back to 1.
 
 - **Time:** 35 minutes, mostly waiting
-- **Cost:** about 20 cents
+- **Cost:** about 15 cents
 - **Guide:** [A VM scale set that grows and shrinks by itself with the load, tested from .NET](https://www.extranetsrl.it/en/blog/azure-vmss-scalabilita-automatica-dotnet/)
 
 You need an Azure subscription, the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. Sign in with `az login`.

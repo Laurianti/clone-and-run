@@ -3,7 +3,7 @@
 Splits the training of a small neural network into three steps that Azure Machine Learning runs in order: data preparation, training, evaluation. The last step registers the model only if it is accurate enough. A console application runs the same pipeline again with other parameters.
 
 - **Time:** 40 minutes, mostly waiting
-- **Cost:** about 25 cents
+- **Cost:** about 20 cents
 - **Guide:** [Training pipeline on Azure Machine Learning](https://www.extranetsrl.it/en/blog/azure-ml-pipeline-addestramento/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses 2 cores of your Azure Machine Learning quota, for one `Standard_E2s_v3` machine. Sign in with `az login`.

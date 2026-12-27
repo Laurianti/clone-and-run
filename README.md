@@ -35,7 +35,7 @@ Some examples need less, a few need something more: the README of each one says 
 | --- | --- | --- |
 | [Cosmos DB without keys behind Azure Functions](data-platform/cosmos-db-keyless-functions/) | 25 minutes | less than 1 cent |
 | [Load CSV files into Azure SQL with Data Factory](data-platform/data-factory-csv-to-sql/) | 10 minutes | about 7 cents |
-| [Restore an Azure SQL database to one minute earlier](data-platform/azure-sql-point-in-time-restore/) | 20 minutes | about 8 cents |
+| [Restore an Azure SQL database to one minute earlier](data-platform/azure-sql-point-in-time-restore/) | 20 minutes | about 4 cents |
 | [Use Azure SQL without a password](data-platform/azure-sql-passwordless/) | 6 minutes | nothing |
 
 ### [Developer Technologies](developer-technologies/)
@@ -59,24 +59,24 @@ Some examples need less, a few need something more: the README of each one says 
 
 | Example | Time | Cost |
 | --- | --- | --- |
-| [A firewall in front of an API](microsoft-azure/application-gateway-waf/) | 55 minutes | about 55 cents |
-| [A scale set that grows and shrinks with the load](microsoft-azure/vm-scale-set-autoscale/) | 35 minutes | about 20 cents |
+| [A firewall in front of an API](microsoft-azure/application-gateway-waf/) | 55 minutes | about 15 cents |
+| [A scale set that grows and shrinks with the load](microsoft-azure/vm-scale-set-autoscale/) | 35 minutes | about 15 cents |
 | [An HTTP function that asks for a key](microsoft-azure/functions-http/) | 5 minutes | less than 1 cent |
 | [Classify images with AutoML](microsoft-azure/machine-learning-automl-images/) | 1 hour and 20 minutes | about 70 cents |
 | [Encrypt a storage account with your own key](microsoft-azure/storage-customer-managed-key/) | 30 minutes | less than 1 cent |
-| [Failover between two regions with Front Door](microsoft-azure/front-door-failover/) | 1 hour | about 15 cents |
-| [Fine-tune Phi-4-mini and run it on your computer](microsoft-azure/machine-learning-fine-tune-phi/) | 1 hour | about 70 cents |
-| [Get an alert when a model returns errors](microsoft-azure/machine-learning-alerts/) | 45 minutes | about 20 cents |
-| [Notice when the data of a model drifts](microsoft-azure/machine-learning-drift/) | 1 hour and 30 minutes | about $3 |
-| [Put a gateway in front of a model](microsoft-azure/machine-learning-gateway/) | 45 minutes | about 20 cents |
-| [Reach a closed storage account through a private endpoint](microsoft-azure/storage-private-endpoint/) | 10 minutes | less than 1 cent |
-| [Release a model only after a test](microsoft-azure/machine-learning-release/) | 1 hour and 20 minutes | about 65 cents |
+| [Failover between two regions with Front Door](microsoft-azure/front-door-failover/) | 1 hour | about 10 cents |
+| [Fine-tune Phi-4-mini and run it on your computer](microsoft-azure/machine-learning-fine-tune-phi/) | 1 hour | about 50 cents |
+| [Get an alert when a model returns errors](microsoft-azure/machine-learning-alerts/) | 45 minutes | about 25 cents |
+| [Notice when the data of a model drifts](microsoft-azure/machine-learning-drift/) | 1 hour and 30 minutes | about $3.20 |
+| [Put a gateway in front of a model](microsoft-azure/machine-learning-gateway/) | 45 minutes | about 25 cents |
+| [Reach a closed storage account through a private endpoint](microsoft-azure/storage-private-endpoint/) | 10 minutes | about 1 cent |
+| [Release a model only after a test](microsoft-azure/machine-learning-release/) | 1 hour and 20 minutes | about 60 cents |
 | [Release a new version of a model gradually](microsoft-azure/machine-learning-gradual-rollout/) | 1 hour and 10 minutes | about 45 cents |
 | [Retrain a model when new data arrives](microsoft-azure/machine-learning-retraining/) | 40 minutes | about 25 cents |
 | [Search for the best hyperparameters](microsoft-azure/machine-learning-hyperparameters/) | 55 minutes | about 45 cents |
-| [Trace every call to a model](microsoft-azure/machine-learning-tracing/) | 50 minutes | about 20 cents |
-| [Train a model with a pipeline](microsoft-azure/machine-learning-pipeline/) | 40 minutes | about 25 cents |
-| [Train a neural network and call it](microsoft-azure/machine-learning-first-network/) | 1 hour and 10 minutes | about 50 cents |
+| [Trace every call to a model](microsoft-azure/machine-learning-tracing/) | 50 minutes | about 30 cents |
+| [Train a model with a pipeline](microsoft-azure/machine-learning-pipeline/) | 40 minutes | about 20 cents |
+| [Train a neural network and call it](microsoft-azure/machine-learning-first-network/) | 1 hour and 10 minutes | about 70 cents |
 | [Two readers share an Event Hub](microsoft-azure/event-hubs-partitions/) | 15 minutes | about 4 cents |
 | [Versions, soft delete and immutability on Azure Storage](microsoft-azure/storage-immutability/) | 5 minutes | less than 1 cent |
 

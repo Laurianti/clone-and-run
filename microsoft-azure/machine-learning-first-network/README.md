@@ -3,7 +3,7 @@
 Trains a small PyTorch network on Azure Machine Learning twice, with different settings, and deploys the better one. A console application sends it three iris flowers and gets the probability of each species.
 
 - **Time:** 1 hour and 10 minutes, mostly waiting
-- **Cost:** about 50 cents
+- **Cost:** about 70 cents
 - **Guide:** [Train a neural network on Azure Machine Learning and call it from .NET](https://www.extranetsrl.it/en/blog/azure-ml-rete-neurale-dotnet/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses 4 cores of your Azure Machine Learning quota for two `Standard_D2s_v3` machines, then 8 for a `Standard_E2s_v3` one and 4 while Azure builds the image of the model. Sign in with `az login`.

@@ -3,7 +3,7 @@
 Deploys a small model that recognizes iris flowers on Azure Machine Learning and puts API Management in front of it. The gateway signs in to the model with a managed identity, refuses the requests that miss a measure of the flower and limits the calls. A console application sends correct and broken requests.
 
 - **Time:** 45 minutes, mostly waiting
-- **Cost:** about 20 cents
+- **Cost:** about 25 cents
 - **Guide:** [A gateway in front of a model on Azure Machine Learning with API Management and .NET](https://www.extranetsrl.it/en/blog/azure-ml-gateway/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. The example uses up to 8 cores of your Azure Machine Learning quota for a `Standard_E2s_v3` machine, and 4 more while Azure builds the image of the model. Sign in with `az login`.

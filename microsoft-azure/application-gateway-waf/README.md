@@ -3,7 +3,7 @@
 Puts the web application firewall of Application Gateway in front of a C# API. A program sends two normal requests and five attacks, first while the firewall only watches, then while it blocks.
 
 - **Time:** 55 minutes, mostly waiting
-- **Cost:** about 55 cents
+- **Cost:** about 15 cents
 - **Guide:** [The Application Gateway WAF in front of a .NET API: first it watches, then it blocks the attacks](https://www.extranetsrl.it/en/blog/azure-application-gateway-waf-dotnet/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. Sign in with `az login`.
@@ -102,7 +102,7 @@ az group delete --name rg-clone-waf --yes
 
 The command takes about 25 minutes, because Azure is slow to delete a Container Apps environment.
 
-Do not leave the gateway on: it costs about 50 cents an hour, and a started hour counts as a whole one.
+Do not leave the gateway on: it costs about 50 cents an hour.
 
 Azure adds a free [Network Watcher](https://learn.microsoft.com/azure/network-watcher/network-watcher-overview) to every region where you create a network, in the group `NetworkWatcherRG`. It stays there after this command.
 

@@ -3,7 +3,7 @@
 Trains a small neural network on Azure Machine Learning and releases it on an endpoint without touching the version in use. The new version must be accurate enough, then it must recognize three flowers of known species. After that it gets the traffic and the old version goes away. One console application does all the steps.
 
 - **Time:** 1 hour and 20 minutes, mostly waiting
-- **Cost:** about 65 cents
+- **Cost:** about 60 cents
 - **Guide:** [Automatic release of a model with Azure DevOps and Azure Machine Learning](https://www.extranetsrl.it/en/blog/azure-ml-rilascio-automatico/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. The example uses 10 cores of your Azure Machine Learning quota, for `Standard_E2s_v3` machines. Sign in with `az login`.

@@ -3,7 +3,7 @@
 Writes one order a second to an Azure SQL database, drops the table by mistake and takes the database back to one minute earlier. You see how long it takes and which orders are lost.
 
 - **Time:** 20 minutes, mostly waiting
-- **Cost:** about 8 cents
+- **Cost:** about 4 cents
 - **Guide:** [Azure SQL one minute back: restoring after a table dropped by mistake, tested from .NET](https://www.extranetsrl.it/en/blog/azure-sql-ripristino-dotnet/)
 
 You need an Azure subscription, the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. Sign in with `az login`.

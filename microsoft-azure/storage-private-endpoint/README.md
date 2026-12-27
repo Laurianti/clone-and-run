@@ -3,7 +3,7 @@
 Publishes two HTTP functions that write and read the files of a storage account closed to the internet, through a private endpoint. Your computer gets a refusal, even with the right role.
 
 - **Time:** 10 minutes
-- **Cost:** less than 1 cent
+- **Cost:** about 1 cent
 - **Guide:** [A storage account closed to the internet, read by Azure Functions in .NET through a private endpoint](https://www.extranetsrl.it/en/blog/azure-storage-endpoint-privato-dotnet/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. Sign in with `az login`.

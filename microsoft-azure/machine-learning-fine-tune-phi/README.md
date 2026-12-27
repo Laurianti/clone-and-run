@@ -3,7 +3,7 @@
 Trains Phi-4-mini, a small language model by Microsoft, to turn a customer request into JSON with a category and a priority. A second job makes the model small enough for a PC. Then a console application runs it on your computer, without Azure.
 
 - **Time:** 1 hour, mostly waiting
-- **Cost:** about 70 cents
+- **Cost:** about 50 cents
 - **Guide:** [Fine-tune Phi-4-mini on Azure Machine Learning and use it from .NET on your computer](https://www.extranetsrl.it/en/blog/azure-ml-fine-tuning-phi/)
 
 You need an Azure subscription where you can assign roles (an Owner can), the [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and the [.NET 10 SDK](https://dotnet.microsoft.com/download) or later. On Windows you also need the [Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). On Windows the Azure CLI must be [the 64-bit one](https://learn.microsoft.com/cli/azure/install-azure-cli-windows#migrate-to-64-bit-azure-cli): the 32-bit one cannot install the `ml` extension. A Mac must have an Apple processor, M1 or later. The example downloads the converted model to your computer, 2.5 GB, and the program needs 4 GB of free memory. Sign in with `az login`.
